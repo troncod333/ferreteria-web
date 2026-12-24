@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17231f">
+  <meta name="description" content="Hub local de Ferretería 24/7 en Cerrillos: enlaces oficiales y propuestas de kits de emergencia del hogar.">
+  <title>Ferretería 24/7 | Cerrillos</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231f;
+      --ink-soft: #34443d;
+      --cream: #f7f4ec;
+      --paper: #fffdf8;
+      --orange: #f36c36;
+      --orange-dark: #bc431b;
+      --lime: #d8f36c;
+      --line: #dcded3;
+      --muted: #606b64;
+      --shadow: 0 18px 50px rgba(23, 35, 31, .10);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--cream); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .topline { background: var(--lime); color: var(--ink); text-align: center; padding: 9px 16px; font-size: .88rem; font-weight: 800; letter-spacing: .025em; }
+    .shell { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    header { padding: 20px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: inline-flex; gap: 12px; align-items: center; text-decoration: none; }
+    .brand-mark { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: var(--orange); color: white; font-weight: 950; font-size: 1rem; line-height: 1; letter-spacing: -.06em; box-shadow: 0 6px 16px rgba(243,108,54,.24); }
+    .brand-name { display: block; font-size: .98rem; font-weight: 900; letter-spacing: -.02em; }
+    .brand-location { display: block; color: var(--muted); font-size: .76rem; font-weight: 650; margin-top: 1px; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links > a:not(.button) { font-size: .9rem; font-weight: 750; text-decoration: none; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 50px; padding: 0 20px; border-radius: 999px; border: 0; text-decoration: none; font-size: .94rem; font-weight: 850; transition: transform .16s ease, background .16s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--orange); color: #fff; box-shadow: 0 9px 22px rgba(243,108,54,.22); }
+    .button-primary:hover { background: var(--orange-dark); }
+    .button-quiet { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .button-quiet:hover { background: var(--lime); border-color: var(--lime); }
+    main { padding: 16px 0 68px; }
+    .hero { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.1fr .9fr; gap: 34px; align-items: center; min-height: 390px; padding: clamp(30px, 6vw, 68px); background: var(--ink); color: white; border-radius: 30px; box-shadow: var(--shadow); }
+    .hero::after { content: ""; position: absolute; width: 330px; height: 330px; border: 1px solid rgba(216,243,108,.18); border-radius: 50%; right: -110px; top: -165px; pointer-events: none; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--lime); font-size: .8rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #385d1c; display: inline-block; }
+    .hero h1 { max-width: 650px; margin: 16px 0; font-size: clamp(2.55rem, 5.4vw, 4.4rem); line-height: .99; letter-spacing: -.065em; }
+    .hero-copy { max-width: 550px; margin: 0; color: #e4e9e1; font-size: clamp(1.02rem, 1.8vw, 1.18rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .hero .button-quiet { background: transparent; color: white; border-color: rgba(255,255,255,.28); }
+    .hero .button-quiet:hover { background: rgba(216,243,108,.12); border-color: var(--lime); }
+    .hero-note { margin-top: 15px; color: #c8d1c8; font-size: .84rem; }
+    .hero-art { position: relative; z-index: 1; display: grid; place-items: center; min-height: 250px; }
+    .hero-card { width: min(100%, 350px); padding: 26px; border-radius: 24px; background: var(--lime); color: var(--ink); transform: rotate(1.5deg); box-shadow: 0 20px 44px rgba(0,0,0,.22); }
+    .hero-card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 900; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+    .hero-card-top b { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 50%; display: grid; place-items: center; background: var(--orange); color: white; font-size: 1.05rem; }
+    .hero-card h2 { margin: 22px 0 10px; max-width: 270px; font-size: 2rem; line-height: 1.03; letter-spacing: -.05em; }
+    .hero-card p { margin: 0; color: #35433b; font-size: .95rem; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 0; }
+    .fact { display: flex; align-items: flex-start; gap: 13px; padding: 18px; border: 1px solid var(--line); background: rgba(255,253,248,.74); border-radius: 18px; }
+    .fact-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; border-radius: 12px; background: #e9eddf; color: var(--ink); font-weight: 900; }
+    .fact strong { display: block; font-size: .9rem; line-height: 1.25; }
+    .fact span { display: block; margin-top: 4px; color: var(--muted); font-size: .81rem; }
+    .section { padding: 76px 0 0; }
+    .section-head { max-width: 680px; margin-bottom: 26px; }
+    .section-label { color: var(--orange-dark); font-size: .78rem; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+    .section h2 { margin: 9px 0 10px; font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.05; letter-spacing: -.055em; }
+    .section-intro { margin: 0; color: var(--muted); font-size: 1.02rem; }
+    .kit-grid, .ideas-grid, .link-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card { padding: 25px; background: var(--paper); border: 1px solid var(--line); border-radius: 21px; }
+    .card h3 { margin: 0 0 7px; font-size: 1.28rem; letter-spacing: -.03em; }
+    .card-intro { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+    .item-list { margin: 0; padding-left: 20px; }
+    .item-list li { padding: 3px 0; }
+    .pending { display: inline-block; margin: 0 0 12px; padding: 5px 9px; border-radius: 999px; background: #f2ecd8; color: #594b21; font-size: .75rem; font-weight: 800; }
+    .card-note { margin: 17px 0 0; padding-top: 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+    .ideas-grid { grid-template-columns: repeat(3, 1fr); }
+    .idea { min-height: 190px; }
+    .idea-mark { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 11px; margin-bottom: 13px; background: var(--lime); color: var(--ink); font-weight: 950; }
+    .hub { padding: clamp(25px, 4vw, 42px); margin-top: 76px; background: #e8eddc; border-radius: 26px; }
+    .hub-head { max-width: 680px; margin-bottom: 22px; }
+    .hub h2 { margin: 9px 0 10px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.05; letter-spacing: -.05em; }
+    .hub-intro { margin: 0; color: #47534b; }
+    .link-grid { grid-template-columns: repeat(4, 1fr); }
+    .link-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 112px; padding: 17px; border-radius: 17px; background: var(--paper); border: 1px solid rgba(23,35,31,.12); text-decoration: none; }
+    .link-card:hover { border-color: var(--orange); }
+    .link-card strong { font-size: .96rem; }
+    .link-card span { color: var(--muted); font-size: .78rem; }
+    .qr-pending { display: grid; grid-template-columns: 210px 1fr; gap: 16px; align-items: center; margin-top: 18px; padding: 18px; border: 1px dashed #aab19f; border-radius: 18px; background: rgba(255,253,248,.72); }
+    .qr-code { display: block; width: min(210px, 100%); height: auto; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .qr-pending p { margin: 0; color: #47534b; font-size: .9rem; overflow-wrap: anywhere; }
+    .visit { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: clamp(25px, 4vw, 42px); margin-top: 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 26px; }
+    .visit h2 { margin: 0 0 9px; font-size: clamp(1.6rem, 3.2vw, 2.35rem); line-height: 1.05; letter-spacing: -.05em; }
+    .visit p { max-width: 620px; margin: 0; color: #47534b; }
+    .visit-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    footer { padding: 28px 0 36px; margin-top: 30px; border-top: 1px solid var(--line); }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .footer-name { font-weight: 900; }
+    .footer-meta { color: var(--muted); font-size: .82rem; }
+    :focus-visible { outline: 3px solid #3878d8; outline-offset: 3px; }
+    @media (max-width: 900px) {
+      .ideas-grid { grid-template-columns: 1fr; }
+      .link-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 28px, 560px); }
+      header { padding: 14px 0; }
+      .nav-links > a:not(.button) { display: none; }
+      .nav-links .button { min-height: 43px; padding-inline: 15px; font-size: .85rem; }
+      .hero { grid-template-columns: 1fr; gap: 8px; padding: 32px 24px 26px; border-radius: 24px; }
+      .hero h1 { max-width: 480px; font-size: clamp(2.55rem, 12vw, 4.1rem); }
+      .hero-art { min-height: auto; padding: 16px 8px 4px; }
+      .hero-card { width: 100%; max-width: 440px; padding: 22px; transform: rotate(.7deg); }
+      .hero-card h2 { font-size: 1.75rem; }
+      .facts, .kit-grid { grid-template-columns: 1fr; gap: 9px; }
+      .fact { padding: 14px; }
+      .section { padding-top: 56px; }
+      .card { padding: 20px; }
+      .hub { margin-top: 56px; }
+      .visit { grid-template-columns: 1fr; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .link-grid { grid-template-columns: 1fr; }
+      .qr-pending { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="topline">Abierto todos los días · 09:00–23:00</div>
+  <header class="shell">
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Ferretería 24/7, inicio">
+        <span class="brand-mark" aria-hidden="true">24/7</span>
+        <span><span class="brand-name">Ferretería 24/7</span><span class="brand-location">Cerrillos, Santiago</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#kits">Propuestas de kits</a>
+        <a href="#enlaces">Enlaces</a>
+        <a class="button button-primary" href="https://wa.me/56953878863" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="inicio" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow"><i class="dot" aria-hidden="true"></i> Ferretería de barrio · Cerrillos</span>
+        <h1 id="hero-title">Ideas para resolver lo urgente en casa</h1>
+        <p class="hero-copy">Estamos preparando propuestas de kits para apagones y problemas de agua. Son ideas de catálogo, no una confirmación de productos disponibles.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://wa.me/56953878863" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+          <a class="button button-quiet" href="https://www.google.com/maps/search/?api=1&amp;query=Pasaje%201%20de%20Noviembre%202739%2C%20Cerrillos%2C%20Chile" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+        </div>
+        <p class="hero-note">Las medidas y conexiones marcadas como pendientes necesitan confirmación antes de definir cada kit.</p>
+      </div>
+      <div class="hero-art" aria-label="Resumen de la propuesta">
+        <div class="hero-card">
+          <div class="hero-card-top"><span>Propuestas en borrador</span><b aria-hidden="true">24/7</b></div>
+          <h2>Dos ideas iniciales. Más opciones por evaluar.</h2>
+          <p>Listas preliminares para conversar y ajustar, sin precios ni promesas de stock.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Información principal">
+      <div class="fact"><span class="fact-icon" aria-hidden="true">H</span><div><strong>Todos los días</strong><span>09:00 a 23:00</span></div></div>
+      <div class="fact"><span class="fact-icon" aria-hidden="true">⌖</span><div><strong>Cerrillos</strong><span>Pasaje 1 de Noviembre 2739</span></div></div>
+      <div class="fact"><span class="fact-icon" aria-hidden="true">24</span><div><strong>Consulta antes de venir</strong><span>Confirma lo que buscas por WhatsApp</span></div></div>
+    </section>
+
+    <section id="kits" class="section" aria-labelledby="kits-title">
+      <div class="section-head">
+        <span class="section-label">Borrador de catálogo</span>
+        <h2 id="kits-title">Dos kits de emergencia para evaluar</h2>
+        <p class="section-intro">Las siguientes listas son propuestas. No representan productos confirmados para venta; faltan revisar componentes y especificaciones.</p>
+      </div>
+      <div class="kit-grid">
+        <article class="card">
+          <span class="pending">Nombre provisorio</span>
+          <h3>Kit para apagón / emergencia eléctrica</h3>
+          <p class="card-intro">La nota original lo llamó “kit APAGIN”; nombre final por definir.</p>
+          <ul class="item-list">
+            <li>Cinta aisladora</li>
+            <li>Ampolleta — base y especificación por confirmar</li>
+            <li>Soquete básico — formato/base por confirmar</li>
+            <li>Enchufe sobrepuesto simple</li>
+            <li>6 tarugos — medida por confirmar</li>
+            <li>6 tornillos “6 × 1” — unidad y medida por confirmar</li>
+            <li>Probador de luz — tipo por definir</li>
+          </ul>
+          <p class="card-note">La compatibilidad entre ampolleta, soquete, enchufe, tarugos y tornillos está pendiente de revisión.</p>
+        </article>
+        <article class="card">
+          <span class="pending">Medidas y conexiones pendientes</span>
+          <h3>Kit para inundación / fuga de agua</h3>
+          <p class="card-intro">Propuesta inicial basada en la nota recibida; no se asume compatibilidad entre piezas.</p>
+          <ul class="item-list">
+            <li>Cinta de teflón económica</li>
+            <li>Tapón — la nota parece indicar “12 HI/HE”; lectura, medida y conexión por confirmar</li>
+            <li>Flexible de 30 cm — la nota menciona 1/2″ y “HI/HE, HI/HI”; extremos y conexión por confirmar</li>
+            <li>Componente anotado como “hi hi vilnilit pequeño” — producto y medida por confirmar</li>
+          </ul>
+          <p class="card-note">Confirmar el texto original y las medidas antes de armar el kit. No se ha inferido compatibilidad.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="extras-title">
+      <div class="section-head">
+        <span class="section-label">Opciones diferenciadas</span>
+        <h2 id="extras-title">Otras ideas para agregar</h2>
+        <p class="section-intro">Alternativas para evaluar como propuestas separadas; los componentes concretos quedan sujetos a revisión.</p>
+      </div>
+      <div class="ideas-grid">
+        <article class="card idea"><span class="idea-mark" aria-hidden="true">01</span><h3>Iluminación de emergencia</h3><p class="card-intro">Linterna y pilas compatibles, para situaciones de baja iluminación. Tipo de pila por definir.</p></article>
+        <article class="card idea"><span class="idea-mark" aria-hidden="true">02</span><h3>Contención de agua</h3><p class="card-intro">Balde, paños absorbentes y guantes como propuesta distinta a las piezas de conexión.</p></article>
+        <article class="card idea"><span class="idea-mark" aria-hidden="true">03</span><h3>Ajuste básico de bicicleta</h3><p class="card-intro">Idea inspirada en la escena visible del video: evaluar herramientas o repuestos según el tipo de bicicleta, sin definir piezas todavía.</p></article>
+      </div>
+    </section>
+
+    <section id="enlaces" class="hub" aria-labelledby="hub-title">
+      <div class="hub-head">
+        <span class="section-label">Encuéntranos</span>
+        <h2 id="hub-title">Enlaces de Ferretería 24/7</h2>
+        <p class="hub-intro">Accesos directos al perfil de Google, redes y contacto del negocio.</p>
+      </div>
+      <div class="link-grid" aria-label="Perfiles y contacto">
+        <a class="link-card" href="https://www.google.com/maps?cid=1891126326321700219" target="_blank" rel="noopener noreferrer"><strong>Perfil en Google</strong><span>Abrir ficha pública en Google Maps</span></a>
+        <a class="link-card" href="https://www.instagram.com/247ferreteria/" target="_blank" rel="noopener noreferrer"><strong>Instagram</strong><span>@247ferreteria</span></a>
+        <a class="link-card" href="https://www.facebook.com/profile.php?id=61597494760368" target="_blank" rel="noopener noreferrer"><strong>Facebook</strong><span>Página de Ferretería 24/7</span></a>
+        <a class="link-card" href="https://wa.me/56953878863" target="_blank" rel="noopener noreferrer"><strong>WhatsApp</strong><span>+56 9 5387 8863</span></a>
+      </div>
+      <div class="qr-pending" aria-label="Código QR del hub público">
+        <a href="qr-hub.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagen del código QR">
+          <img class="qr-code" src="qr-hub.png" alt="Código QR que abre el hub público de Ferretería 24/7" width="770" height="770">
+        </a>
+        <p><strong>Escanea para abrir este hub.</strong> También puedes <a href="https://troncod333.github.io/ferreteria-web/" target="_blank" rel="noopener noreferrer">abrir la página pública</a> o <a href="qr-hub.png" download>descargar el QR en PNG</a>.</p>
+      </div>
+    </section>
+
+    <section id="visitanos" class="visit" aria-labelledby="visit-title">
+      <div>
+        <span class="section-label">Estamos en Cerrillos</span>
+        <h2 id="visit-title">Pasaje 1 de Noviembre 2739</h2>
+        <p>Abierto todos los días de 09:00 a 23:00. Para consultar una propuesta o producto, contáctanos antes de venir.</p>
+      </div>
+      <div class="visit-actions">
+        <a class="button button-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Pasaje%201%20de%20Noviembre%202739%2C%20Cerrillos%2C%20Chile" target="_blank" rel="noopener noreferrer">Abrir mapa</a>
+        <a class="button button-quiet" href="tel:+56953878863">Llamar</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-row">
+      <div><div class="footer-name">Ferretería 24/7</div><div class="footer-meta">Cerrillos · Todos los días 09:00–23:00 · +56 9 5387 8863</div></div>
+      <div class="footer-meta">Ferretería 24/7 · Cerrillos</div>
+    </div>
+  </footer>
+</body>
+</html>
